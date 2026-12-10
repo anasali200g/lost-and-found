@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Item Details — Lost&amp;Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Main navigation">
+          <a class="brand" href="index.html" data-preserve-mock>
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Lost&amp;Found</span>
+          </a>
+
+          <div class="nav-links">
+            <a class="nav-link" href="index.html" data-nav-page="home" data-i18n="nav.home">Home</a>
+            <a class="nav-link" href="report.html" data-nav-page="report" data-i18n="nav.report">Report</a>
+            <a class="nav-link" href="admin.html" data-nav-page="admin" data-i18n="nav.admin">Admin</a>
+          </div>
+
+          <div class="nav-actions">
+            <span id="mock-indicator-slot"></span>
+            <button type="button" class="btn btn-glass btn-sm lang-btn" data-lang-toggle>عربي</button>
+            <a class="btn btn-primary btn-sm nav-cta-desktop" href="report.html" data-preserve-mock data-i18n="nav.cta">
+              Report an item
+            </a>
+            <button
+              type="button"
+              id="nav-toggle"
+              class="nav-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              ☰
+            </button>
+          </div>
+        </nav>
+
+        <div id="mobile-menu" class="mobile-menu glass-card">
+          <a class="nav-link" href="index.html" data-nav-page="home" data-i18n="nav.home">Home</a>
+          <a class="nav-link" href="report.html" data-nav-page="report" data-i18n="nav.report">Report</a>
+          <a class="nav-link" href="admin.html" data-nav-page="admin" data-i18n="nav.admin">Admin</a>
+          <button type="button" class="btn btn-glass btn-sm lang-btn" data-lang-toggle>عربي</button>
+          <a class="btn btn-primary btn-sm" href="report.html" data-preserve-mock data-i18n="nav.cta">Report an item</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <div style="margin-bottom: 16px;">
+          <a class="btn btn-glass btn-sm" href="index.html" data-preserve-mock data-i18n="item.back">← Back to items</a>
+        </div>
+
+        <div id="item-error-slot"></div>
+        <div id="item-detail-slot"></div>
+
+        <section id="matches-section" style="margin-top: 28px;" hidden aria-labelledby="possible-matches-heading">
+          <div class="section-header">
+            <h2 id="possible-matches-heading" class="section-title" data-i18n="item.matchesTitle">Possible matches</h2>
+            <span class="muted" style="font-size: 0.88rem;" data-i18n="item.sortedByScore">Sorted by score</span>
+          </div>
+          <div id="possible-matches-row" class="matches-row"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Claim Modal -->
+    <div
+      id="claim-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="claim-modal-title"
+      hidden
+    >
+      <div class="modal-dialog glass-panel">
+        <div class="section-header">
+          <h2 id="claim-modal-title" class="section-title" data-i18n="item.claimModalTitle">Submit ownership claim</h2>
+          <button type="button" id="close-claim-modal" class="btn btn-glass btn-sm" aria-label="Close modal">
+            ✕
+          </button>
+        </div>
+
+        <div id="claim-modal-banner"></div>
+
+        <form id="claim-form" class="form-grid" novalidate>
+          <div class="field" data-claim-field="claimerName">
+            <label for="claimer-name" data-i18n="item.claimerName">Your name</label>
+            <input id="claimer-name" name="claimerName" type="text" class="input" data-i18n-placeholder="item.claimerNamePh" placeholder="e.g. Ahmed" required />
+            <span class="field-error" id="error-claimerName"></span>
+          </div>
+
+          <div class="field" data-claim-field="claimerContact">
+            <label for="claimer-contact" data-i18n="item.claimerContact">Contact phone</label>
+            <input
+              id="claimer-contact"
+              name="claimerContact"
+              type="tel"
+              class="input"
+              data-i18n-placeholder="item.claimerContactPh"
+              placeholder="e.g. 01012345678"
+              required
+            />
+            <span class="field-error" id="error-claimerContact"></span>
+          </div>
+
+          <div class="field" data-claim-field="proof">
+            <label for="claimer-proof" data-i18n="item.proofLabel">Proof of ownership</label>
+            <textarea
+              id="claimer-proof"
+              name="proof"
+              class="textarea"
+              data-i18n-placeholder="item.proofPh"
+              placeholder="Describe a serial number, lock screen, card ID, or unique detail..."
+              required
+            ></textarea>
+            <span class="field-error" id="error-proof"></span>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" id="cancel-claim-btn" class="btn btn-glass" data-i18n="item.cancel">Cancel</button>
+            <button type="submit" id="submit-claim-btn" class="btn btn-primary" data-i18n="item.submitClaim">Submit claim</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="js/item.js"></script>
+  </body>
+</html>

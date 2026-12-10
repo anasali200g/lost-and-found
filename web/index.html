@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost&amp;Found — University Campus Recovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Main navigation">
+          <a class="brand" href="index.html" data-preserve-mock>
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Lost&amp;Found</span>
+          </a>
+
+          <div class="nav-links">
+            <a class="nav-link" href="index.html" data-nav-page="home" data-i18n="nav.home">Home</a>
+            <a class="nav-link" href="report.html" data-nav-page="report" data-i18n="nav.report">Report</a>
+            <a class="nav-link" href="admin.html" data-nav-page="admin" data-i18n="nav.admin">Admin</a>
+          </div>
+
+          <div class="nav-actions">
+            <span id="mock-indicator-slot"></span>
+            <button type="button" class="btn btn-glass btn-sm lang-btn" data-lang-toggle>عربي</button>
+            <a class="btn btn-primary btn-sm nav-cta-desktop" href="report.html" data-preserve-mock data-i18n="nav.cta">
+              Report an item
+            </a>
+            <button
+              type="button"
+              id="nav-toggle"
+              class="nav-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              ☰
+            </button>
+          </div>
+        </nav>
+
+        <div id="mobile-menu" class="mobile-menu glass-card">
+          <a class="nav-link" href="index.html" data-nav-page="home" data-i18n="nav.home">Home</a>
+          <a class="nav-link" href="report.html" data-nav-page="report" data-i18n="nav.report">Report</a>
+          <a class="nav-link" href="admin.html" data-nav-page="admin" data-i18n="nav.admin">Admin</a>
+          <button type="button" class="btn btn-glass btn-sm lang-btn" data-lang-toggle>عربي</button>
+          <a class="btn btn-primary btn-sm" href="report.html" data-preserve-mock data-i18n="nav.cta">Report an item</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <section class="hero glass-panel" aria-labelledby="hero-heading">
+          <div class="hero-uni-badge" title="Innovation University">
+            <img src="img/university-logo.jpg" alt="Innovation University" />
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-eyebrow" data-i18n="home.eyebrow">CAMPUS RECOVERY HUB</div>
+            <h1 id="hero-heading" class="hero-title">
+              <span data-i18n="home.titlePre">Lost it? </span><span class="gradient-text" data-i18n="home.titleHighlight">Find it.</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="home.subtitle">
+              Search lost and found reports across campus, check instant match scores, and claim your belongings securely.
+            </p>
+
+            <form id="search-form" class="search-bar" role="search">
+              <label for="search-input" class="sr-only">Search lost and found items</label>
+              <input
+                id="search-input"
+                type="search"
+                name="q"
+                data-i18n-placeholder="home.searchPlaceholder"
+                placeholder="Search by item, color, or building (e.g. black wallet)..."
+                autocomplete="off"
+              />
+              <button type="button" id="clear-search-btn" class="btn btn-glass btn-sm" data-i18n="home.clearBtn" hidden>
+                Clear
+              </button>
+              <button type="submit" class="btn btn-primary" data-i18n="home.searchBtn">Search</button>
+            </form>
+
+            <div class="stat-strip" aria-label="Campus statistics">
+              <div class="stat-chip">
+                <strong id="stat-lost">0</strong>
+                <span data-i18n="home.statLost">Lost</span>
+              </div>
+              <div class="stat-chip">
+                <strong id="stat-found">0</strong>
+                <span data-i18n="home.statFound">Found</span>
+              </div>
+              <div class="stat-chip">
+                <strong id="stat-matched">0</strong>
+                <span data-i18n="home.statMatched">Matched</span>
+              </div>
+              <div class="stat-chip">
+                <strong id="stat-returned">0</strong>
+                <span data-i18n="home.statReturned">Returned</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-aside" aria-label="How recovery works">
+            <h2 class="hero-aside-title" data-i18n="home.howTitle">How it works</h2>
+            <ul class="hero-aside-list">
+              <li>
+                <span data-i18n="home.howStep1">1. Report lost or found</span>
+                <span class="mono">POST /items</span>
+              </li>
+              <li>
+                <span data-i18n="home.howStep2">2. Review scored matches</span>
+                <span class="mono">50+ score</span>
+              </li>
+              <li>
+                <span data-i18n="home.howStep3">3. Submit proof &amp; claim</span>
+                <span class="mono">FIFO queue</span>
+              </li>
+            </ul>
+            <a class="btn btn-glass btn-sm" href="report.html" data-preserve-mock data-i18n="home.howCta">
+              Submit a report →
+            </a>
+          </aside>
+        </section>
+
+        <section aria-label="Filter items">
+          <div class="toolbar">
+            <div class="segmented" role="group" aria-label="Filter by report type">
+              <button type="button" class="is-active" data-type-filter="" aria-pressed="true" data-i18n="home.filterAll">
+                All
+              </button>
+              <button type="button" data-type-filter="LOST" aria-pressed="false" data-i18n="home.filterLost">
+                Lost
+              </button>
+              <button type="button" data-type-filter="FOUND" aria-pressed="false" data-i18n="home.filterFound">
+                Found
+              </button>
+            </div>
+
+            <div id="category-chips" class="category-row" role="group" aria-label="Filter by category">
+              <button type="button" class="chip is-active" data-cat-filter="" aria-pressed="true" data-i18n="home.filterAllCats">
+                All categories
+              </button>
+              <button type="button" class="chip" data-cat-filter="wallet" aria-pressed="false" data-i18n="cat.wallet">wallet</button>
+              <button type="button" class="chip" data-cat-filter="keys" aria-pressed="false" data-i18n="cat.keys">keys</button>
+              <button type="button" class="chip" data-cat-filter="phone" aria-pressed="false" data-i18n="cat.phone">phone</button>
+              <button type="button" class="chip" data-cat-filter="backpack" aria-pressed="false" data-i18n="cat.backpack">backpack</button>
+              <button type="button" class="chip" data-cat-filter="bottle" aria-pressed="false" data-i18n="cat.bottle">bottle</button>
+              <button type="button" class="chip" data-cat-filter="glasses" aria-pressed="false" data-i18n="cat.glasses">glasses</button>
+              <button type="button" class="chip" data-cat-filter="other" aria-pressed="false" data-i18n="cat.other">other</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="home-error-slot"></div>
+
+        <section aria-label="Items list">
+          <div id="items-grid" class="items-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="js/home.js"></script>
+  </body>
+</html>

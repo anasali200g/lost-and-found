@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: lost-and-found-campus
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/stats
+    envVars:
+      - key: LOSTFOUND_ADMIN_KEY
+        value: admin123

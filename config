@@ -1,0 +1,13 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[user]
+	name = anasali200g
+	email = anasali200g@users.noreply.github.com
+[remote "origin"]
+	url = https://github.com/anasali200g/lost-and-found.git
+	fetch = +refs/heads/*:refs/remotes/origin/*

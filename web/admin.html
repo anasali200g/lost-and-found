@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Lost&amp;Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Main navigation">
+          <a class="brand" href="index.html" data-preserve-mock>
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Lost&amp;Found</span>
+          </a>
+
+          <div class="nav-links">
+            <a class="nav-link" href="index.html" data-nav-page="home" data-i18n="nav.home">Home</a>
+            <a class="nav-link" href="report.html" data-nav-page="report" data-i18n="nav.report">Report</a>
+            <a class="nav-link" href="admin.html" data-nav-page="admin" data-i18n="nav.admin">Admin</a>
+          </div>
+
+          <div class="nav-actions">
+            <span id="mock-indicator-slot"></span>
+            <button type="button" class="btn btn-glass btn-sm lang-btn" data-lang-toggle>عربي</button>
+            <a class="btn btn-primary btn-sm nav-cta-desktop" href="report.html" data-preserve-mock data-i18n="nav.cta">
+              Report an item
+            </a>
+            <button
+              type="button"
+              id="nav-toggle"
+              class="nav-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              ☰
+            </button>
+          </div>
+        </nav>
+
+        <div id="mobile-menu" class="mobile-menu glass-card">
+          <a class="nav-link" href="index.html" data-nav-page="home" data-i18n="nav.home">Home</a>
+          <a class="nav-link" href="report.html" data-nav-page="report" data-i18n="nav.report">Report</a>
+          <a class="nav-link" href="admin.html" data-nav-page="admin" data-i18n="nav.admin">Admin</a>
+          <button type="button" class="btn btn-glass btn-sm lang-btn" data-lang-toggle>عربي</button>
+          <a class="btn btn-primary btn-sm" href="report.html" data-preserve-mock data-i18n="nav.cta">Report an item</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <div class="section-header" style="flex-wrap: wrap;">
+          <div>
+            <h1 class="hero-title" style="font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 6px;">
+              <span data-i18n="admin.titlePre">Admin </span><span class="gradient-text" data-i18n="admin.titleHighlight">Queue</span>
+            </h1>
+            <p class="muted" style="margin: 0;" data-i18n="admin.subtitle">
+              Process pending ownership claims strictly in FIFO order.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button type="button" id="refresh-admin-btn" class="btn btn-glass btn-sm" data-i18n="admin.refresh" hidden>
+              Refresh
+            </button>
+            <button type="button" id="clear-key-btn" class="btn btn-glass btn-sm" data-i18n="admin.changeKey" hidden>
+              Change password
+            </button>
+            <button type="button" id="lock-admin-btn" class="btn btn-glass btn-sm" data-i18n="admin.lockBtn" hidden>
+              Lock
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-error-slot"></div>
+
+        <!-- Admin Key Prompt Card -->
+        <section id="auth-gate" class="glass-panel panel-pad" style="max-width: 520px; margin: 24px auto;" aria-labelledby="auth-gate-title">
+          <h2 id="auth-gate-title" class="section-title" style="margin-bottom: 8px;" data-i18n="admin.gateTitle">
+            Enter Admin Key
+          </h2>
+          <p class="muted" style="margin-top: 0; font-size: 0.92rem;" data-i18n="admin.gateDesc">
+            Stored only in sessionStorage for this browser tab and sent in the X-Admin-Key header.
+          </p>
+
+          <div id="auth-error-slot"></div>
+
+          <form id="auth-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="admin-key-input" data-i18n="admin.keyLabel">Admin key</label>
+              <input
+                id="admin-key-input"
+                type="password"
+                class="input"
+                data-i18n-placeholder="admin.keyPh"
+                placeholder="Enter X-Admin-Key"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary" data-i18n="admin.unlockBtn">Unlock dashboard</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Authenticated Dashboard Content -->
+        <div id="admin-dashboard" hidden>
+          <section class="stats-grid" aria-label="System statistics">
+            <div class="stat-tile">
+              <div class="stat-tile-label" data-i18n="admin.statLost">Lost items</div>
+              <div id="admin-stat-lost" class="stat-tile-value">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label" data-i18n="admin.statFound">Found items</div>
+              <div id="admin-stat-found" class="stat-tile-value">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label" data-i18n="admin.statMatched">Matched</div>
+              <div id="admin-stat-matched" class="stat-tile-value">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label" data-i18n="admin.statReturned">Returned</div>
+              <div id="admin-stat-returned" class="stat-tile-value">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label" data-i18n="admin.statPending">Pending claims</div>
+              <div id="admin-stat-pending" class="stat-tile-value" style="color: var(--accent-amber);">0</div>
+            </div>
+          </section>
+
+          <section id="head-spotlight" class="glass-panel panel-pad spotlight-card" aria-labelledby="spotlight-heading" hidden>
+            <div class="section-header" style="margin-bottom: 14px;">
+              <h2 id="spotlight-heading" class="section-title" data-i18n="admin.spotlightTitle">
+                Next in queue (Head #1)
+              </h2>
+              <span id="spotlight-claim-badge" class="badge badge-pending mono">#1</span>
+            </div>
+            <div id="spotlight-body" class="spotlight-grid"></div>
+          </section>
+
+          <section class="glass-panel panel-pad" aria-labelledby="fifo-heading">
+            <div class="section-header">
+              <div>
+                <h2 id="fifo-heading" class="section-title" data-i18n="admin.fifoTitle">Claims queue (FIFO)</h2>
+                <p class="muted" style="margin: 4px 0 0; font-size: 0.88rem;" data-i18n="admin.fifoSub">
+                  Only the head of the queue can be approved or rejected.
+                </p>
+              </div>
+              <span class="badge badge-open" data-i18n="admin.headBadge">HEAD-ONLY PROCESSING</span>
+            </div>
+
+            <div id="claims-queue-container" class="table-wrap"></div>
+          </section>
+
+          <section class="ds-grid" aria-label="Data structures visualizer">
+            <div class="glass-panel panel-pad">
+              <div class="section-header" style="margin-bottom: 8px;">
+                <h2 class="section-title" style="font-size: 1.08rem;" data-i18n="admin.llTitle">Queue linked list</h2>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span id="queue-size-badge" class="badge badge-open mono">0</span>
+                  <span class="mono muted" style="font-size: 0.8rem;">head → ... → null</span>
+                </div>
+              </div>
+              <div id="linked-list-visual" class="linked-list"></div>
+            </div>
+
+            <div id="hashtable-panel" class="glass-panel panel-pad" hidden>
+              <div class="section-header" style="margin-bottom: 8px;">
+                <h2 class="section-title" style="font-size: 1.08rem;" data-i18n="admin.htTitle">HashTable load factor</h2>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span id="ht-zone-badge" class="badge badge-open">Healthy</span>
+                  <span id="load-factor-value" class="mono" style="color: var(--accent-cyan);">0.00</span>
+                </div>
+              </div>
+              <div class="gauge-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="load-gauge-bar">
+                <div id="load-gauge-fill" class="gauge-fill" style="width: 0%;"></div>
+                <div class="gauge-threshold" title="Rehash threshold: 0.75"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem;" class="muted mono">
+                <span>0.00</span>
+                <span style="color: var(--accent-amber);" data-i18n="admin.rehashAt">rehash @ 0.75</span>
+                <span>1.00</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass-panel panel-pad" style="margin-top: var(--space-lg);" aria-labelledby="items-mgr-heading">
+            <div class="section-header" style="flex-wrap: wrap;">
+              <div>
+                <h2 id="items-mgr-heading" class="section-title" data-i18n="admin.itemsTitle">Items inventory</h2>
+                <p class="muted" style="margin: 4px 0 0; font-size: 0.88rem;" data-i18n="admin.itemsSub">
+                  Inspect reported items, update status, or remove resolved entries.
+                </p>
+              </div>
+              <div class="admin-items-controls">
+                <div class="segmented" role="group" aria-label="Filter items by status">
+                  <button type="button" class="is-active" data-admin-status="" aria-pressed="true" data-i18n="admin.filterAll">All</button>
+                  <button type="button" data-admin-status="OPEN" aria-pressed="false" data-i18n="status.OPEN">OPEN</button>
+                  <button type="button" data-admin-status="MATCHED" aria-pressed="false" data-i18n="status.MATCHED">MATCHED</button>
+                  <button type="button" data-admin-status="CLAIMED" aria-pressed="false" data-i18n="status.CLAIMED">CLAIMED</button>
+                  <button type="button" data-admin-status="RETURNED" aria-pressed="false" data-i18n="status.RETURNED">RETURNED</button>
+                </div>
+                <input
+                  id="admin-items-search"
+                  type="search"
+                  class="input admin-search-input"
+                  data-i18n-placeholder="admin.itemsSearchPh"
+                  placeholder="Filter items by title, ID, or location..."
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+            <div id="admin-items-container" class="table-wrap"></div>
+          </section>
+
+          <section class="glass-panel panel-pad" style="margin-top: var(--space-lg);" aria-labelledby="activity-log-heading">
+            <div class="section-header" style="margin-bottom: 12px;">
+              <h2 id="activity-log-heading" class="section-title" style="font-size: 1.08rem;" data-i18n="admin.logTitle">
+                Session activity log
+              </h2>
+            </div>
+            <div id="admin-activity-log" class="activity-log"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Change Admin Password Modal -->
+    <div
+      id="pw-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pw-modal-title"
+      hidden
+    >
+      <div class="modal-dialog glass-panel">
+        <div class="section-header">
+          <h2 id="pw-modal-title" class="section-title" data-i18n="admin.pwModalTitle">Change admin password</h2>
+          <button type="button" id="close-pw-modal" class="btn btn-glass btn-sm" aria-label="Close modal">
+            ✕
+          </button>
+        </div>
+        <div id="pw-modal-banner"></div>
+        <form id="pw-form" class="form-grid" novalidate>
+          <div class="field">
+            <label for="new-admin-key-input" data-i18n="admin.pwNewLabel">New admin password</label>
+            <input
+              id="new-admin-key-input"
+              type="password"
+              class="input"
+              data-i18n-placeholder="admin.pwNewPh"
+              placeholder="Enter new fixed admin password"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" id="cancel-pw-btn" class="btn btn-glass" data-i18n="item.cancel">Cancel</button>
+            <button type="submit" id="save-pw-btn" class="btn btn-primary" data-i18n="admin.pwSaveBtn">
+              Save &amp; keep active
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>

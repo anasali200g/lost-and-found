@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report an Item — Lost&amp;Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Main navigation">
+          <a class="brand" href="index.html" data-preserve-mock>
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Lost&amp;Found</span>
+          </a>
+
+          <div class="nav-links">
+            <a class="nav-link" href="index.html" data-nav-page="home" data-i18n="nav.home">Home</a>
+            <a class="nav-link" href="report.html" data-nav-page="report" data-i18n="nav.report">Report</a>
+            <a class="nav-link" href="admin.html" data-nav-page="admin" data-i18n="nav.admin">Admin</a>
+          </div>
+
+          <div class="nav-actions">
+            <span id="mock-indicator-slot"></span>
+            <button type="button" class="btn btn-glass btn-sm lang-btn" data-lang-toggle>عربي</button>
+            <a class="btn btn-primary btn-sm nav-cta-desktop" href="report.html" data-preserve-mock data-i18n="nav.cta">
+              Report an item
+            </a>
+            <button
+              type="button"
+              id="nav-toggle"
+              class="nav-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              ☰
+            </button>
+          </div>
+        </nav>
+
+        <div id="mobile-menu" class="mobile-menu glass-card">
+          <a class="nav-link" href="index.html" data-nav-page="home" data-i18n="nav.home">Home</a>
+          <a class="nav-link" href="report.html" data-nav-page="report" data-i18n="nav.report">Report</a>
+          <a class="nav-link" href="admin.html" data-nav-page="admin" data-i18n="nav.admin">Admin</a>
+          <button type="button" class="btn btn-glass btn-sm lang-btn" data-lang-toggle>عربي</button>
+          <a class="btn btn-primary btn-sm" href="report.html" data-preserve-mock data-i18n="nav.cta">Report an item</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="hero-title" style="font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 6px;">
+              <span data-i18n="report.titlePre">Report an </span><span class="gradient-text" data-i18n="report.titleHighlight">item</span>
+            </h1>
+            <p class="muted" style="margin: 0;" data-i18n="report.subtitle">
+              Submit a lost or found report to check for instant campus matches.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Left column: Glass Form -->
+          <section class="glass-panel panel-pad" aria-labelledby="report-form-title">
+            <h2 id="report-form-title" class="section-title" style="margin-bottom: 18px;" data-i18n="report.formTitle">
+              Item details
+            </h2>
+
+            <div id="report-banner-slot"></div>
+
+            <form id="report-form" class="form-grid" novalidate>
+              <div class="field">
+                <label id="type-label" data-i18n="report.typeLabel">Report type</label>
+                <div class="segmented" role="group" aria-labelledby="type-label">
+                  <button type="button" class="is-active" data-report-type="LOST" aria-pressed="true" data-i18n="type.LOST">
+                    LOST
+                  </button>
+                  <button type="button" data-report-type="FOUND" aria-pressed="false" data-i18n="type.FOUND">
+                    FOUND
+                  </button>
+                </div>
+                <input type="hidden" id="field-type" name="type" value="LOST" />
+              </div>
+
+              <div class="field" data-field="title">
+                <label for="field-title" data-i18n="report.fieldTitle">Title</label>
+                <input
+                  id="field-title"
+                  name="title"
+                  type="text"
+                  class="input"
+                  data-i18n-placeholder="report.placeholderTitle"
+                  placeholder="e.g. Black leather wallet"
+                  required
+                />
+                <span class="field-error" id="error-title"></span>
+              </div>
+
+              <div class="field" data-field="description">
+                <label for="field-description" data-i18n="report.fieldDesc">Description</label>
+                <textarea
+                  id="field-description"
+                  name="description"
+                  class="textarea"
+                  data-i18n-placeholder="report.placeholderDesc"
+                  placeholder="Mention distinctive details, color, stickers, or contents..."
+                  required
+                ></textarea>
+                <span class="field-error" id="error-description"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field" data-field="category">
+                  <label for="field-category" data-i18n="report.fieldCategory">Category</label>
+                  <select id="field-category" name="category" class="select" required>
+                    <option value="" data-i18n="report.selectCategory">Select category</option>
+                    <option value="wallet" data-i18n="cat.wallet">wallet</option>
+                    <option value="keys" data-i18n="cat.keys">keys</option>
+                    <option value="phone" data-i18n="cat.phone">phone</option>
+                    <option value="backpack" data-i18n="cat.backpack">backpack</option>
+                    <option value="bottle" data-i18n="cat.bottle">bottle</option>
+                    <option value="glasses" data-i18n="cat.glasses">glasses</option>
+                    <option value="other" data-i18n="cat.other">other</option>
+                  </select>
+                  <span class="field-error" id="error-category"></span>
+                </div>
+
+                <div class="field" data-field="date">
+                  <label for="field-date" data-i18n="report.fieldDate">Date</label>
+                  <input id="field-date" name="date" type="date" class="input" required />
+                  <span class="field-error" id="error-date"></span>
+                </div>
+              </div>
+
+              <div class="field" data-field="location">
+                <label for="field-location" data-i18n="report.fieldLocation">Location</label>
+                <input
+                  id="field-location"
+                  name="location"
+                  type="text"
+                  class="input"
+                  data-i18n-placeholder="report.placeholderLocation"
+                  placeholder="e.g. Building B, Central Library"
+                  required
+                />
+                <span class="field-error" id="error-location"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field" data-field="contactName">
+                  <label for="field-contactName" data-i18n="report.fieldContactName">Contact name</label>
+                  <input
+                    id="field-contactName"
+                    name="contactName"
+                    type="text"
+                    class="input"
+                    data-i18n-placeholder="report.placeholderContactName"
+                    placeholder="Your full name"
+                    required
+                  />
+                  <span class="field-error" id="error-contactName"></span>
+                </div>
+
+                <div class="field" data-field="contactPhone">
+                  <label for="field-contactPhone" data-i18n="report.fieldContactPhone">Contact phone</label>
+                  <input
+                    id="field-contactPhone"
+                    name="contactPhone"
+                    type="tel"
+                    inputmode="numeric"
+                    class="input"
+                    data-i18n-placeholder="report.placeholderContactPhone"
+                    placeholder="8–15 digits (e.g. 01012345678)"
+                    required
+                  />
+                  <span class="field-error" id="error-contactPhone"></span>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 12px; align-items: center; margin-top: 6px;">
+                <button type="submit" id="submit-btn" class="btn btn-primary" data-i18n="report.submitBtn">
+                  Submit report
+                </button>
+                <span class="muted" style="font-size: 0.84rem;" data-i18n="report.allRequired">All fields are required</span>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right column: Live Match Results & Static Score Breakdown -->
+          <aside class="glass-panel panel-pad" aria-labelledby="matches-heading">
+            <div class="section-header">
+              <h2 id="matches-heading" class="section-title" data-i18n="report.matchesTitle">Live match results</h2>
+              <span class="badge badge-open" data-i18n="report.thresholdBadge">THRESHOLD 50+</span>
+            </div>
+
+            <p class="muted" style="margin-top: 0; font-size: 0.9rem;" data-i18n="report.thresholdNote">
+              Only matches scoring 50 or more are suggested.
+            </p>
+
+            <div id="matches-container">
+              <div class="empty-state" style="padding: 30px 20px;">
+                <h3 style="font-size: 1.02rem;" data-i18n="report.readyTitle">Ready when you are</h3>
+                <p class="muted" style="margin: 0; font-size: 0.9rem;" data-i18n="report.readyBody">
+                  Submit your report to see candidate matches returned by the server.
+                </p>
+              </div>
+            </div>
+
+            <div class="legend-box" aria-label="How match scores are calculated by the backend">
+              <h3 data-i18n="report.breakdownTitle">Score breakdown (100 pts max)</h3>
+              <div class="legend-grid">
+                <div class="legend-item">
+                  <span data-i18n="report.bdCategory">Category</span>
+                  <strong class="mono" data-i18n="report.bdCategoryPts">40 pts</strong>
+                </div>
+                <div class="legend-item">
+                  <span data-i18n="report.bdLocation">Location</span>
+                  <strong class="mono" data-i18n="report.bdLocationPts">25 pts</strong>
+                </div>
+                <div class="legend-item">
+                  <span data-i18n="report.bdDate">Date</span>
+                  <strong class="mono" data-i18n="report.bdDatePts">15 (or 8) pts</strong>
+                </div>
+                <div class="legend-item">
+                  <span data-i18n="report.bdKeywords">Keywords</span>
+                  <strong class="mono" data-i18n="report.bdKeywordsPts">up to 20 pts</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="js/report.js"></script>
+  </body>
+</html>

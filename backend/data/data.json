@@ -1,0 +1,156 @@
+{
+  "claims": [
+    {
+      "claimerContact": "01012345678",
+      "claimerName": "Ahmed Hassan",
+      "id": 3,
+      "itemId": 17,
+      "proof": "Student ID inside ends with 4821 and blue metro pass.",
+      "status": "PENDING"
+    },
+    {
+      "claimerContact": "01198765432",
+      "claimerName": "Sara Mahmoud",
+      "id": 4,
+      "itemId": 33,
+      "proof": "Lock screen photo is a golden retriever and battery is ~40%.",
+      "status": "PENDING"
+    }
+  ],
+  "items": [
+    {
+      "category": "wallet",
+      "date": "2026-11-24",
+      "description": "Found on the second-floor bench outside lecture hall B2.",
+      "id": 17,
+      "keywords": [
+        "dark",
+        "wallet",
+        "bifold",
+        "building",
+        "card"
+      ],
+      "location": "building b",
+      "status": "MATCHED",
+      "title": "Dark bifold wallet near Building B",
+      "type": "FOUND"
+    },
+    {
+      "category": "wallet",
+      "date": "2026-11-22",
+      "description": "Slim leather cardholder handed in at the engineering lobby.",
+      "id": 24,
+      "keywords": [
+        "brown",
+        "wallet",
+        "cardholder",
+        "leather"
+      ],
+      "location": "engineering hall",
+      "status": "OPEN",
+      "title": "Brown cardholder wallet",
+      "type": "FOUND"
+    },
+    {
+      "category": "keys",
+      "date": "2026-11-25",
+      "description": "Three brass keys and a lab locker fob on a blue campus lanyard.",
+      "id": 31,
+      "keywords": [
+        "silver",
+        "keys",
+        "lanyard",
+        "blue",
+        "lab"
+      ],
+      "location": "central library",
+      "status": "OPEN",
+      "title": "Silver keychain with blue lanyard",
+      "type": "LOST"
+    },
+    {
+      "category": "phone",
+      "date": "2026-11-23",
+      "description": "Left on a study table near the quiet reading room windows.",
+      "id": 33,
+      "keywords": [
+        "iphone",
+        "phone",
+        "clear",
+        "case",
+        "library"
+      ],
+      "location": "central library",
+      "status": "CLAIMED",
+      "title": "iPhone 14 in clear MagSafe case",
+      "type": "FOUND"
+    },
+    {
+      "category": "backpack",
+      "date": "2026-11-21",
+      "description": "15-inch backpack with a physics notebook and silver charger inside.",
+      "id": 35,
+      "keywords": [
+        "navy",
+        "backpack",
+        "laptop",
+        "notebook"
+      ],
+      "location": "student union",
+      "status": "OPEN",
+      "title": "Navy canvas laptop backpack",
+      "type": "LOST"
+    },
+    {
+      "category": "bottle",
+      "date": "2026-11-19",
+      "description": "750ml stainless bottle with a small mountain sticker on the side.",
+      "id": 37,
+      "keywords": [
+        "black",
+        "bottle",
+        "insulated",
+        "sticker"
+      ],
+      "location": "sports complex",
+      "status": "RETURNED",
+      "title": "Matte black insulated water bottle",
+      "type": "FOUND"
+    },
+    {
+      "category": "glasses",
+      "date": "2026-11-26",
+      "description": "Found inside a dark grey hard case near Cafeteria West.",
+      "id": 39,
+      "keywords": [
+        "glasses",
+        "tortoiseshell",
+        "case",
+        "cafeteria"
+      ],
+      "location": "cafeteria west",
+      "status": "OPEN",
+      "title": "Tortoiseshell reading glasses",
+      "type": "FOUND"
+    },
+    {
+      "category": "wallet",
+      "date": "2026-11-24",
+      "description": "Contains student ID card, metro pass, and a library card.",
+      "id": 42,
+      "keywords": [
+        "black",
+        "leather",
+        "wallet",
+        "student",
+        "card"
+      ],
+      "location": "building b",
+      "status": "MATCHED",
+      "title": "Black leather wallet",
+      "type": "LOST"
+    }
+  ],
+  "nextClaimId": 5,
+  "nextItemId": 43
+}

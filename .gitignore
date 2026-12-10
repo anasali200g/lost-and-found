@@ -1,0 +1,7 @@
+backend/lostfound.exe
+backend/lostfound
+backend/data/
+data/
+*.tmp
+.DS_Store
+Thumbs.db
