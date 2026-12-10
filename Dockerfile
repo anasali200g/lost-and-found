@@ -5,7 +5,7 @@ COPY backend/include ./backend/include
 COPY backend/src ./backend/src
 COPY backend/vendor ./backend/vendor
 
-RUN g++ -std=c++17 -O2 -Wall -Wextra -Ibackend/include -Ibackend/vendor backend/src/main.cpp -o /build/lostfound -pthread
+RUN g++ -std=c++17 -O2 -Wall -Wextra -static-libstdc++ -static-libgcc -Ibackend/include -Ibackend/vendor backend/src/main.cpp -o /build/lostfound -pthread
 
 FROM debian:bookworm-slim
 
