@@ -25,6 +25,13 @@ const dateInput = document.getElementById("field-date");
 const typeButtons = document.querySelectorAll("[data-report-type]");
 const bannerSlot = document.getElementById("report-banner-slot");
 const matchesContainer = document.getElementById("matches-container");
+const photoInput = document.getElementById("field-photo");
+const removePhotoBtn = document.getElementById("remove-photo-btn");
+const photoPreviewRow = document.getElementById("photo-preview-row");
+const photoPreviewImg = document.getElementById("photo-preview-img");
+const photoPreviewName = document.getElementById("photo-preview-name");
+
+let uploadedImageData = "";
 
 function getTodayLocalISO() {
   const now = new Date();
@@ -56,6 +63,74 @@ function setFieldError(fieldName, message) {
   if (errorEl) errorEl.textContent = message || "";
 }
 
+function compressImageToJpeg(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Read error"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Invalid image"));
+      img.onload = () => {
+        const maxSide = 900;
+        let width = img.naturalWidth || img.width;
+        let height = img.naturalHeight || img.height;
+        if (width > maxSide || height > maxSide) {
+          if (width >= height) {
+            height = Math.round((height * maxSide) / width);
+            width = maxSide;
+          } else {
+            width = Math.round((width * maxSide) / height);
+            height = maxSide;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, width);
+        canvas.height = Math.max(1, height);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("Canvas unavailable"));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function clearSelectedPhoto() {
+  uploadedImageData = "";
+  photoInput.value = "";
+  photoPreviewImg.removeAttribute("src");
+  photoPreviewName.textContent = "";
+  photoPreviewRow.hidden = true;
+  removePhotoBtn.hidden = true;
+  setFieldError("photo", "");
+}
+
+photoInput.addEventListener("change", async () => {
+  const file = photoInput.files && photoInput.files[0];
+  if (!file) {
+    clearSelectedPhoto();
+    return;
+  }
+  try {
+    setFieldError("photo", "");
+    uploadedImageData = await compressImageToJpeg(file);
+    photoPreviewImg.src = uploadedImageData;
+    photoPreviewName.textContent = file.name;
+    photoPreviewRow.hidden = false;
+    removePhotoBtn.hidden = false;
+  } catch {
+    clearSelectedPhoto();
+    setFieldError("photo", t("report.photoInvalid"));
+  }
+});
+
+removePhotoBtn.addEventListener("click", clearSelectedPhoto);
+
 function validateForm() {
   const values = {
     type: typeInput.value,
@@ -67,6 +142,9 @@ function validateForm() {
     contactName: document.getElementById("field-contactName").value.trim(),
     contactPhone: document.getElementById("field-contactPhone").value.trim(),
   };
+  if (uploadedImageData) {
+    values.imageData = uploadedImageData;
+  }
 
   let isValid = true;
 
@@ -153,7 +231,7 @@ async function renderMatchResults(matches) {
     const card = el(
       "div",
       { className: "match-card" },
-      el("div", { className: "match-thumb" }, createCategoryVisual(category, title)),
+      el("div", { className: "match-thumb" }, createCategoryVisual(category, title, item?.imageUrl || "")),
       el(
         "div",
         { className: "match-info" },

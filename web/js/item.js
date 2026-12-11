@@ -66,7 +66,7 @@ function renderItemDetail(item) {
   const photoPane = el(
     "div",
     { className: "detail-photo" },
-    createCategoryVisual(cat, item.title || "Item photo"),
+    createCategoryVisual(cat, item.title || "Item photo", item.imageUrl || ""),
     el(
       "div",
       { className: "detail-photo-overlay" },
@@ -84,6 +84,34 @@ function renderItemDetail(item) {
       ? t("item.itemLocked", { status: t(`status.${item.status}`) })
       : t("item.thisIsMine"),
     onClick: openClaimModal,
+  });
+
+  const shareButton = el("button", {
+    type: "button",
+    id: "share-item-btn",
+    className: "btn btn-glass",
+    text: t("item.shareBtn"),
+    onClick: async () => {
+      const shareData = {
+        title: item.title || "Lost&Found",
+        text: t("item.shareText", { title: item.title || `#${item.id}` }),
+        url: window.location.href,
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast(t("item.shareCopied"), "success");
+      } catch {
+        showToast(window.location.href, "info");
+      }
+    },
   });
 
   const infoPane = el(
@@ -144,6 +172,7 @@ function renderItemDetail(item) {
       "div",
       { style: "display:flex;align-items:center;gap:12px;flex-wrap:wrap;" },
       claimButton,
+      shareButton,
       isLocked
         ? el("span", { className: "muted", style: "font-size:0.86rem;", text: t("item.closedNote") })
         : null
@@ -192,7 +221,7 @@ async function loadMatches(id) {
         el(
           "a",
           { className: "match-card", href },
-          el("div", { className: "match-thumb" }, createCategoryVisual(cat, title)),
+          el("div", { className: "match-thumb" }, createCategoryVisual(cat, title, target?.imageUrl || "")),
           el(
             "div",
             { className: "match-info" },

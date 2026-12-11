@@ -193,6 +193,35 @@
                 </div>
               </div>
 
+              <div class="field" data-field="photo">
+                <label for="field-photo" data-i18n="report.fieldPhoto">Item photo (optional)</label>
+                <div class="photo-upload-box">
+                  <input
+                    id="field-photo"
+                    name="photo"
+                    type="file"
+                    accept="image/*"
+                    class="sr-only"
+                  />
+                  <div class="photo-upload-actions">
+                    <label for="field-photo" class="btn btn-glass btn-sm" style="cursor: pointer;" data-i18n="report.photoPick">
+                      Choose or take a photo
+                    </label>
+                    <button type="button" id="remove-photo-btn" class="btn btn-danger btn-sm" data-i18n="report.photoRemove" hidden>
+                      Remove photo
+                    </button>
+                  </div>
+                  <div id="photo-preview-row" class="photo-preview-row" hidden>
+                    <img id="photo-preview-img" alt="Selected item preview" />
+                    <span id="photo-preview-name" class="mono muted" style="font-size: 0.8rem;"></span>
+                  </div>
+                  <span class="muted" style="font-size: 0.78rem;" data-i18n="report.photoHint">
+                    Auto-resized before upload (JPEG/PNG/WebP).
+                  </span>
+                </div>
+                <span class="field-error" id="error-photo"></span>
+              </div>
+
               <div style="display: flex; gap: 12px; align-items: center; margin-top: 6px;">
                 <button type="submit" id="submit-btn" class="btn btn-primary" data-i18n="report.submitBtn">
                   Submit report

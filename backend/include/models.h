@@ -20,6 +20,7 @@ struct Item {
     std::string location;    // lowercase
     std::string date;        // YYYY-MM-DD
     std::vector<std::string> keywords;
+    std::string imageUrl;    // e.g. "/uploads/item_43.jpg" or empty
 };
 
 struct Claim {
@@ -176,6 +177,74 @@ inline MatchResult score_pair(const Item& a, const Item& b) {
     return result;
 }
 
+inline bool decode_data_url_image(
+    const std::string& dataUrl,
+    std::string& outExt,
+    std::string& outBytes) {
+    if (dataUrl.empty() || dataUrl.size() > 3000000) return false;
+
+    std::string ext;
+    std::size_t prefixLen = 0;
+    if (dataUrl.rfind("data:image/jpeg;base64,", 0) == 0) {
+        ext = "jpg";
+        prefixLen = 23;
+    } else if (dataUrl.rfind("data:image/jpg;base64,", 0) == 0) {
+        ext = "jpg";
+        prefixLen = 22;
+    } else if (dataUrl.rfind("data:image/png;base64,", 0) == 0) {
+        ext = "png";
+        prefixLen = 22;
+    } else if (dataUrl.rfind("data:image/webp;base64,", 0) == 0) {
+        ext = "webp";
+        prefixLen = 23;
+    } else {
+        return false;
+    }
+
+    static const int T[256] = {
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,62,-1,-1,-1,63,
+        52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-1,-1,-1,
+        -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,10,11,12,13,14,
+        15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,
+        -1,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,
+        41,42,43,44,45,46,47,48,49,50,51,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+        -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+    };
+
+    outBytes.clear();
+    outBytes.reserve((dataUrl.size() - prefixLen) * 3 / 4);
+    int val = 0;
+    int valb = -8;
+    for (std::size_t i = prefixLen; i < dataUrl.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(dataUrl[i]);
+        if (c == '=') break;
+        int d = T[c];
+        if (d == -1) {
+            if (std::isspace(c)) continue;
+            return false;
+        }
+        val = (val << 6) + d;
+        valb += 6;
+        if (valb >= 0) {
+            outBytes.push_back(static_cast<char>((val >> valb) & 0xFF));
+            valb -= 8;
+        }
+    }
+
+    if (outBytes.empty()) return false;
+    outExt = ext;
+    return true;
+}
+
 inline json item_to_json(const Item& item) {
     return json{
         {"id", item.id},
@@ -186,7 +255,8 @@ inline json item_to_json(const Item& item) {
         {"category", item.category},
         {"location", item.location},
         {"date", item.date},
-        {"keywords", item.keywords}
+        {"keywords", item.keywords},
+        {"imageUrl", item.imageUrl}
     };
 }
 

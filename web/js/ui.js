@@ -3,7 +3,7 @@
  * All server-provided text is inserted with textContent (never innerHTML).
  */
 
-import { isMockMode } from "./api.js";
+import { API_BASE, isMockMode } from "./api.js";
 import { applyTranslations, t, toggleLang } from "./i18n.js";
 
 export const CATEGORIES = [
@@ -551,7 +551,7 @@ const CATEGORY_SCENES = {
  * Builds the item visual container: gradient + inline SVG fallback underneath,
  * and local photo on top (automatically removed if web/img/<category>.jpg is missing).
  */
-export function createCategoryVisual(category, altText) {
+export function createCategoryVisual(category, altText, imageUrl = "") {
   const cat = normalizeCategory(category);
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
@@ -576,15 +576,25 @@ export function createCategoryVisual(category, altText) {
   const fallback = el("div", { className: `media-fallback cat-bg-${cat}` }, svg);
   const wrapper = el("div", { style: "width:100%;height:100%;position:relative;" }, fallback);
 
-  const imgSrc = CATEGORY_IMAGES[cat] || CATEGORY_IMAGES.other;
+  const fallbackSrc = CATEGORY_IMAGES[cat] || CATEGORY_IMAGES.other;
+  const customSrc = imageUrl
+    ? (imageUrl.startsWith("data:") || imageUrl.startsWith("http") ? imageUrl : `${API_BASE}${imageUrl}`)
+    : "";
+
   const img = el("img", {
-    src: imgSrc,
+    src: customSrc || fallbackSrc,
     alt: altText || `${cat} item photo`,
     loading: "lazy",
     style: "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;",
   });
 
+  let triedFallback = !customSrc;
   img.addEventListener("error", () => {
+    if (!triedFallback) {
+      triedFallback = true;
+      img.src = fallbackSrc;
+      return;
+    }
     img.remove();
   });
 
@@ -700,7 +710,7 @@ export function createItemCard(item) {
   const media = el(
     "div",
     { className: "item-media" },
-    createCategoryVisual(cat, item.title || `${cat} photo`),
+    createCategoryVisual(cat, item.title || `${cat} photo`, item.imageUrl || ""),
     topBadges,
     el(
       "div",

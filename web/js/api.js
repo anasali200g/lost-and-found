@@ -439,6 +439,10 @@ async function handleMockRequest(path, method, body, extraHeaders) {
       .filter((w) => w.length > 2)
       .slice(0, 6);
 
+    const imageData = typeof body?.imageData === "string" && body.imageData.startsWith("data:image/")
+      ? body.imageData
+      : "";
+
     const createdItem = {
       id: newId,
       type,
@@ -449,6 +453,7 @@ async function handleMockRequest(path, method, body, extraHeaders) {
       location,
       date: body?.date || "2026-11-26",
       keywords: words,
+      imageUrl: imageData,
     };
 
     // Sample pre-canned mock matches so the right-hand results panel can be demoed

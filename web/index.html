@@ -150,6 +150,20 @@
               </button>
             </div>
 
+            <div class="toolbar-selects">
+              <select id="status-filter" class="select filter-select" aria-label="Filter by status">
+                <option value="" data-i18n="home.filterStatusAll">All statuses</option>
+                <option value="OPEN" data-i18n="status.OPEN">OPEN</option>
+                <option value="MATCHED" data-i18n="status.MATCHED">MATCHED</option>
+                <option value="CLAIMED" data-i18n="status.CLAIMED">CLAIMED</option>
+                <option value="RETURNED" data-i18n="status.RETURNED">RETURNED</option>
+              </select>
+
+              <select id="location-filter" class="select filter-select" aria-label="Filter by campus location">
+                <option value="" data-i18n="home.filterLocAll">All locations</option>
+              </select>
+            </div>
+
             <div id="category-chips" class="category-row" role="group" aria-label="Filter by category">
               <button type="button" class="chip is-active" data-cat-filter="" aria-pressed="true" data-i18n="home.filterAllCats">
                 All categories

@@ -175,6 +175,7 @@ public:
                         item.category = to_lower(get_str(j, "category"));
                         item.location = to_lower(get_str(j, "location"));
                         item.date = get_str(j, "date");
+                        item.imageUrl = get_str(j, "imageUrl");
                         if (j.contains("keywords") && j["keywords"].is_array()) {
                             for (const auto& kw : j["keywords"]) {
                                 if (kw.is_string()) item.keywords.push_back(kw.get<std::string>());
@@ -374,6 +375,27 @@ public:
         item.date = date;
         item.keywords = extract_keywords(title, description, category);
 
+        std::string imageData = get_str(body, "imageData");
+        if (!imageData.empty()) {
+            std::string ext, bytes;
+            if (!decode_data_url_image(imageData, ext, bytes)) {
+                errMsg = "Invalid or oversized image upload (use JPEG/PNG/WebP up to 2MB).";
+                return false;
+            }
+            std::error_code ec;
+            fs::path uploadsDir = fs::path(dataFilePath_).parent_path() / "uploads";
+            fs::create_directories(uploadsDir, ec);
+            std::string fileName = "item_" + std::to_string(item.id) + "." + ext;
+            std::ofstream imgOut(uploadsDir / fileName, std::ios::binary | std::ios::trunc);
+            if (imgOut.is_open()) {
+                imgOut.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+                imgOut.flush();
+                if (imgOut.good()) {
+                    item.imageUrl = "/uploads/" + fileName;
+                }
+            }
+        }
+
         std::vector<MatchResult> matches = find_matches_unlocked(item);
         if (!matches.empty()) {
             item.status = "MATCHED";
@@ -468,9 +490,22 @@ public:
 
     bool delete_item(int id) {
         std::lock_guard<std::mutex> lock(mtx_);
-        if (!itemsById_.remove(std::to_string(id))) {
+        Item existing;
+        const Item* ptr = itemsById_.get(std::to_string(id));
+        if (ptr == nullptr) {
             return false;
         }
+        existing = *ptr;
+        itemsById_.remove(std::to_string(id));
+
+        if (existing.imageUrl.rfind("/uploads/", 0) == 0) {
+            std::error_code ec;
+            std::string fileName = existing.imageUrl.substr(9);
+            if (!fileName.empty() && fileName.find("..") == std::string::npos) {
+                fs::remove(fs::path(dataFilePath_).parent_path() / "uploads" / fileName, ec);
+            }
+        }
+
         pendingClaims_.remove_if([id](const Claim& c) {
             return c.itemId == id;
         });
@@ -809,6 +844,14 @@ int main() {
         }
         send_json(res, 200, out);
     });
+
+    // Serve uploaded item photos from <dataDir>/uploads at /uploads
+    const fs::path uploadsDir = fs::path(dataFile).parent_path() / "uploads";
+    {
+        std::error_code ec;
+        fs::create_directories(uploadsDir, ec);
+    }
+    svr.set_mount_point("/uploads", uploadsDir.string());
 
     // Serve static frontend from ../web
     const std::string webDir = resolve_web_dir();

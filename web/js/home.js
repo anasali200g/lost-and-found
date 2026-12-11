@@ -11,12 +11,17 @@ initNavbar("home");
 const state = {
   type: "",
   category: "",
+  status: "",
+  location: "",
   query: "",
+  knownLocations: new Set(),
 };
 
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const clearSearchBtn = document.getElementById("clear-search-btn");
+const statusFilter = document.getElementById("status-filter");
+const locationFilter = document.getElementById("location-filter");
 const itemsGrid = document.getElementById("items-grid");
 const errorSlot = document.getElementById("home-error-slot");
 
@@ -54,6 +59,30 @@ async function loadStats() {
   }
 }
 
+function syncLocationOptions(items) {
+  let added = false;
+  for (const item of items) {
+    const loc = String(item.location || "").trim().toLowerCase();
+    if (loc && !state.knownLocations.has(loc)) {
+      state.knownLocations.add(loc);
+      added = true;
+    }
+  }
+  if (!added && locationFilter.options.length > 1) return;
+
+  const selected = state.location;
+  locationFilter.textContent = "";
+  locationFilter.appendChild(
+    el("option", { value: "", "data-i18n": "home.filterLocAll", text: t("home.filterLocAll") })
+  );
+
+  const sorted = Array.from(state.knownLocations).sort();
+  for (const loc of sorted) {
+    locationFilter.appendChild(el("option", { value: loc, text: loc }));
+  }
+  locationFilter.value = selected;
+}
+
 async function loadItems() {
   errorSlot.textContent = "";
   showSkeletons();
@@ -62,18 +91,29 @@ async function loadItems() {
     let items;
     if (state.query) {
       items = await searchItems(state.query);
-      // Apply active UI filters if user toggled type/category alongside search
       if (state.type) {
         items = items.filter((item) => String(item.type).toUpperCase() === state.type);
       }
       if (state.category) {
         items = items.filter((item) => String(item.category).toLowerCase() === state.category);
       }
+      if (state.status) {
+        items = items.filter((item) => String(item.status).toUpperCase() === state.status);
+      }
     } else {
       items = await getItems({
         type: state.type,
         category: state.category,
+        status: state.status,
       });
+    }
+
+    syncLocationOptions(items);
+
+    if (state.location) {
+      items = items.filter(
+        (item) => String(item.location || "").trim().toLowerCase() === state.location
+      );
     }
 
     itemsGrid.textContent = "";
@@ -133,6 +173,16 @@ searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   state.query = searchInput.value.trim();
   clearSearchBtn.hidden = !state.query;
+  loadItems();
+});
+
+statusFilter.addEventListener("change", () => {
+  state.status = statusFilter.value;
+  loadItems();
+});
+
+locationFilter.addEventListener("change", () => {
+  state.location = locationFilter.value;
   loadItems();
 });
 
