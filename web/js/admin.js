@@ -333,13 +333,13 @@ function renderClaimsQueue(claims) {
 
       actionsCell = el(
         "td",
-        {},
+        { "data-label": t("admin.colAction") },
         el("div", { style: "display:flex;gap:8px;flex-wrap:wrap;" }, approveBtn, rejectBtn)
       );
     } else {
       actionsCell = el(
         "td",
-        {},
+        { "data-label": t("admin.colAction") },
         el("span", {
           className: "lock-pill",
           title: t("admin.lockedTip"),
@@ -352,16 +352,16 @@ function renderClaimsQueue(claims) {
     const row = el(
       "tr",
       { className: isHead ? "is-head-claim" : "is-locked-claim" },
-      el("td", { className: "mono", text: `#${pos}` }),
+      el("td", { className: "mono", "data-label": t("admin.colPos"), text: `#${pos}` }),
       el(
         "td",
-        {},
+        { "data-label": t("admin.colClaimer") },
         el("div", { style: "font-weight: 600;", text: claim.claimerName || "Unknown" }),
         el("div", { className: "mono muted", style: "font-size:0.78rem;", text: claim.claimerContact || "" })
       ),
       el(
         "td",
-        {},
+        { "data-label": t("admin.colItem") },
         el("a", {
           href: itemHref,
           className: "mono",
@@ -369,8 +369,8 @@ function renderClaimsQueue(claims) {
           text: `Item #${claim.itemId}`,
         })
       ),
-      el("td", { style: "max-width: 280px;", text: claim.proof || "—" }),
-      el("td", {}, createStatusBadge(claim.status || "PENDING")),
+      el("td", { "data-label": t("admin.colProof"), style: "max-width: 280px;", text: claim.proof || "—" }),
+      el("td", { "data-label": t("admin.colStatus") }, createStatusBadge(claim.status || "PENDING")),
       actionsCell
     );
 
@@ -501,10 +501,10 @@ function renderItemsManager() {
       {},
       el(
         "td",
-        {},
+        { "data-label": t("admin.colTitle") },
         el(
           "div",
-          { style: "display:flex;align-items:center;gap:10px;" },
+          { style: "display:flex;align-items:center;gap:10px;flex-wrap:wrap;" },
           createTypeBadge(item.type),
           el("a", {
             href,
@@ -514,11 +514,11 @@ function renderItemsManager() {
           el("span", { className: "mono muted", style: "font-size:0.78rem;", text: `#${item.id}` })
         )
       ),
-      el("td", {}, el("span", { className: "category-tag", text: t(`cat.${cat}`) })),
-      el("td", { className: "muted", text: item.location || t("common.campus") }),
-      el("td", { className: "mono muted", text: item.date || "—" }),
-      el("td", {}, statusSelect),
-      el("td", {}, deleteBtn)
+      el("td", { "data-label": t("admin.colCategory") }, el("span", { className: "category-tag", text: t(`cat.${cat}`) })),
+      el("td", { "data-label": t("admin.colLocation"), className: "muted", text: item.location || t("common.campus") }),
+      el("td", { "data-label": t("admin.colDate"), className: "mono muted", text: item.date || "—" }),
+      el("td", { "data-label": t("admin.colStatus") }, statusSelect),
+      el("td", { "data-label": t("admin.colAction") }, deleteBtn)
     );
     tbody.appendChild(row);
   }

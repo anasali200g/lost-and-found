@@ -349,8 +349,81 @@ export function showUniversitySplash() {
   setTimeout(startLaserAndShatter, 900);
 }
 
+const BOTTOM_NAV_ICONS = {
+  home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5"/>',
+  report: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  admin: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.8C8 19.3 5 15.5 5 11V6l7-3Z"/><path d="M9.5 12l1.8 1.8L15 10"/>',
+};
+
+function makeInlineSvg(paths, size = 18) {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", String(size));
+  svg.setAttribute("height", String(size));
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.9");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = paths;
+  return svg;
+}
+
+function renderMobileBottomNav(activePage) {
+  if (document.querySelector(".mobile-bottom-nav")) return;
+  const items = [
+    { page: "home", href: "index.html", i18n: "nav.home" },
+    { page: "report", href: "report.html", i18n: "nav.report" },
+    { page: "admin", href: "admin.html", i18n: "nav.admin" },
+  ];
+
+  const bar = el(
+    "nav",
+    { className: "mobile-bottom-nav", "aria-label": "Mobile quick navigation" },
+    items.map((item) => {
+      const link = el(
+        "a",
+        {
+          className: `bottom-nav-item ${item.page === activePage ? "is-active" : ""}`,
+          href: withMockParam(item.href),
+          "aria-current": item.page === activePage ? "page" : null,
+        },
+        makeInlineSvg(BOTTOM_NAV_ICONS[item.page], 20),
+        el("span", { "data-i18n": item.i18n, text: t(item.i18n) })
+      );
+      return link;
+    })
+  );
+
+  document.body.appendChild(bar);
+}
+
+function enhanceCategoryChips() {
+  const chips = document.querySelectorAll("#category-chips .chip[data-cat-filter]");
+  if (!chips.length) return;
+
+  const allIcon = '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>';
+
+  chips.forEach((chip) => {
+    if (chip.querySelector("svg")) return;
+    const cat = chip.getAttribute("data-cat-filter") || "";
+    const i18nKey = chip.getAttribute("data-i18n");
+    const labelText = chip.textContent.trim();
+
+    chip.removeAttribute("data-i18n");
+    chip.textContent = "";
+
+    const iconPaths = cat ? CATEGORY_SVG_PATHS[cat] || CATEGORY_SVG_PATHS.other : allIcon;
+    const labelSpan = el("span", { "data-i18n": i18nKey, text: labelText });
+    chip.append(makeInlineSvg(iconPaths, 15), labelSpan);
+  });
+}
+
 /**
- * Sets up the shared navbar active state, mobile menu toggle, and mock indicator.
+ * Sets up the shared navbar active state, mobile menu toggle, bottom app bar,
+ * category chip icons, and language translations.
  */
 export function initNavbar(activePage) {
   showUniversitySplash();
@@ -379,6 +452,8 @@ export function initNavbar(activePage) {
     });
   });
 
+  enhanceCategoryChips();
+  renderMobileBottomNav(activePage);
   applyTranslations();
 
   const toggleBtn = document.getElementById("nav-toggle");
