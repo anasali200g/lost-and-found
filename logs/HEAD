@@ -1,3 +1,4 @@
 0000000000000000000000000000000000000000 c1acc01b1378cfe0973a1c0bff769972afda30af anasali200g <anasali200g@users.noreply.github.com> 1796938353 +0200	commit (initial): Lost & Found C++17 backend, web frontend, and Render Docker setup
 c1acc01b1378cfe0973a1c0bff769972afda30af 36f3f52355eb16bd445d96740efe77dcc124d231 anasali200g <anasali200g@users.noreply.github.com> 1796939757 +0200	commit: Link libstdc++ and libgcc statically in Dockerfile
 36f3f52355eb16bd445d96740efe77dcc124d231 114897dec18b660954e65c8e677b8a2a21c22d99 anasali200g <anasali200g@users.noreply.github.com> 1796943800 +0200	commit: Fix spinning university ring on mobile and polish mobile UI
+114897dec18b660954e65c8e677b8a2a21c22d99 41d42fb9dd9007161a08bce748a08c3f646cbf09 anasali200g <anasali200g@users.noreply.github.com> 1796945861 +0200	commit: Add mobile bottom app bar, admin mobile cards, PWA manifest, and chip icons
